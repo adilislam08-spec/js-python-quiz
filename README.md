@@ -1,17 +1,17 @@
-# JS aur Python Forms Quiz 🚀
+# JS and Python Forms Quiz
 
-JavaScript forms aur Python/Django backend forms ki practice ke liye ek chhota sa online quiz — modern 3D look ke saath. Koi library ya dependency nahi, sirf ek `index.html` file hai.
+A small quiz app I made to practice JavaScript forms and Python/Django backend forms. It is a single `index.html` file - no library or dependency needed.
 
 ## Features
 
-- **3 tracks** — 🟨 JavaScript Forms, 🐍 Python / Django Forms, ⚡ Mixed Challenge
-- **30 sawalon ka bank** (15 JS + 15 Python), har run mein random **10 sawal**
-- Options bhi shuffle hote hain, sahi jawab har baar alag jagah aata hai
-- **Turant feedback** — sahi/galat highlight aur Hinglish mein explanation
-- Live **score aur 🔥 streak**, progress bar
-- Result screen par score ring, JS/Python breakdown, best streak
-- **Galat sawalon ki review** aur unhi ko dobara practice karne ka button
-- Best score aur history browser ke `localStorage` mein save rehta hai
+- **3 tracks** - JavaScript Forms, Python / Django Forms, Mixed Challenge
+- **30 questions** in the bank (15 JS + 15 Python), random **10 questions** every time
+- Options are also shuffled, so the correct answer comes at a different place every time
+- **Instant feedback** - correct/wrong highlight with a simple explanation
+- Live **score and streak**, progress bar
+- Result screen with score, JS/Python breakdown and best streak
+- **Review of wrong answers** and a button to retry only those
+- Best score and history saved in the browser with `localStorage`
 
 ## Topics covered
 
@@ -19,21 +19,21 @@ JavaScript forms aur Python/Django backend forms ki practice ke liye ek chhota s
 
 **Python / Django Forms:** `ModelForm`, `is_valid()`, `cleaned_data`, `{% csrf_token %}`, `request.POST`, `save(commit=False)`, widgets, `EmailField`, `form.as_p`, `form.errors`, `initial`, GET vs POST, PRG pattern, `clean_<field>()`, `instance=`.
 
-## Kaise chalaye
+## How to run
 
-Bas `index.html` browser mein kholo — koi server ya install nahi chahiye.
+Just open `index.html` in the browser - no server or install needed.
 
 ```bash
-# Ya local server se:
+# Or with a local server:
 python3 -m http.server 8000
-# Phir browser mein http://localhost:8000
+# Then open http://localhost:8000 in the browser
 ```
 
-GitHub Pages par daalna ho to repo Settings → Pages → branch `main` select karo, quiz online live ho jayega.
+To put it on GitHub Pages, go to repo Settings -> Pages and select the `main` branch. The quiz will go live online.
 
 ## Tech
 
-- Pure HTML, CSS (3D transforms, gradients, shadows) aur vanilla JavaScript
+- Plain HTML, CSS and vanilla JavaScript
 - No external dependencies, no build step
 
-Banaya Adil ke liye — forms practice ke liye. 💪
+Made by Adil Islam

@@ -1,331 +1,294 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JS aur Python Forms Quiz — Adil</title>
+<title>JS and Python Forms Quiz</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
-    --card:#ffffff; --ink:#1b1b2f; --muted:#6b6b85;
-    --accent:#6c5ce7; --accent2:#00b8d9; --good:#00b894; --bad:#e84393;
-    --gold:#fdcb6e;
-  }
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
-    min-height: 100vh; color: #fff; padding: 24px 16px 48px;
-    perspective: 1200px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    padding: 24px 16px 40px;
   }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  header { text-align: center; margin: 12px 0 26px; transform-style: preserve-3d; }
-  header .badge {
-    display:inline-block; background: linear-gradient(90deg,var(--accent),var(--accent2));
-    padding:6px 16px; border-radius:999px; font-size:13px; font-weight:700;
-    letter-spacing:.06em; text-transform:uppercase;
-    box-shadow: 0 8px 20px rgba(0,0,0,.35);
-  }
-  h1 {
-    font-size: clamp(30px, 6vw, 46px); margin: 14px 0 8px; line-height:1.1;
-    text-shadow: 0 2px 0 rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.45);
-  }
-  header p { color:#cfcdea; font-size:16px; }
-  .stats { display:flex; gap:12px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 24px; }
+  h1 { font-size: 30px; margin-bottom: 8px; }
+  header p { color: #555; font-size: 15px; }
+  .stats { display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
   .stat {
-    background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
-    backdrop-filter: blur(6px); border-radius:14px; padding:10px 18px; min-width:110px;
-    box-shadow: 0 10px 24px rgba(0,0,0,.3);
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    padding: 10px 18px; min-width: 110px; text-align: center;
   }
-  .stat b { display:block; font-size:20px; }
-  .stat span { font-size:12px; color:#cfcdea; text-transform:uppercase; letter-spacing:.05em; }
+  .stat b { display: block; font-size: 20px; }
+  .stat span { font-size: 12px; color: #777; }
 
-  .tracks { display:grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
   .track {
-    background: linear-gradient(160deg,#ffffff,#eef0ff); color:var(--ink);
-    border:0; border-radius:20px; padding:24px 20px; text-align:left; cursor:pointer;
-    transform: rotateX(4deg) rotateY(-4deg);
-    transform-style: preserve-3d;
-    box-shadow: 0 18px 0 -6px rgba(0,0,0,.25), 0 30px 44px rgba(0,0,0,.45);
-    transition: transform .25s ease, box-shadow .25s ease;
-    font: inherit;
+    background: #fff; border: 1px solid #ddd; border-radius: 10px;
+    padding: 20px; text-align: left; cursor: pointer; font: inherit;
   }
-  .track:hover, .track:focus-visible {
-    transform: rotateX(0) rotateY(0) translateY(-6px) scale(1.02);
-    box-shadow: 0 24px 0 -6px rgba(0,0,0,.22), 0 42px 54px rgba(0,0,0,.5);
-    outline: 3px solid var(--gold);
-  }
-  .track .icon { font-size:38px; display:block; margin-bottom:10px; transform: translateZ(40px); }
-  .track h2 { font-size:20px; margin-bottom:6px; }
-  .track p { color:var(--muted); font-size:14px; line-height:1.45; }
-  .track .go { display:inline-block; margin-top:14px; font-weight:800; color:var(--accent); }
+  .track:hover { border-color: #3b6fe0; }
+  .track h2 { font-size: 18px; margin-bottom: 6px; }
+  .track p { color: #555; font-size: 14px; line-height: 1.5; }
+  .track .go { display: inline-block; margin-top: 14px; font-weight: bold; color: #3b6fe0; }
 
   .card {
-    background: var(--card); color: var(--ink); border-radius:22px; padding:26px 24px;
-    box-shadow: 0 22px 0 -8px rgba(0,0,0,.25), 0 36px 54px rgba(0,0,0,.5);
-    transform: rotateX(2deg); transform-style: preserve-3d;
+    background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 24px;
   }
-  .hidden { display:none !important; }
-  .hud { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-  .pill { background:#eef0ff; color:var(--accent); font-weight:800; font-size:13px; padding:6px 12px; border-radius:999px; }
-  .pill.streak { background:#fff3d6; color:#b7791f; }
-  .progress { height:12px; background:#e6e6f2; border-radius:999px; overflow:hidden; margin-bottom:20px; box-shadow: inset 0 2px 5px rgba(0,0,0,.15); }
-  .progress > div { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .4s ease; }
-  .qtag { font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent2); margin-bottom:8px; }
-  .question { font-size: clamp(19px,3.4vw,24px); line-height:1.4; margin-bottom:20px; white-space:pre-wrap; }
-  .question code, .opt code, .explain code {
-    font-family: ui-monospace, Consolas, monospace; font-size:.92em;
-    background:#f1f0ff; padding:1px 6px; border-radius:6px; word-break:break-word;
+  .hidden { display: none !important; }
+  .hud { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pill { background: #eef2fd; color: #2b4fa0; font-size: 13px; font-weight: bold; padding: 5px 12px; border-radius: 20px; }
+  .progress { height: 8px; background: #e5e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+  .progress > div { height: 100%; width: 0; background: #3b6fe0; transition: width .3s; }
+  .qtag { font-size: 12px; font-weight: bold; color: #3b6fe0; margin-bottom: 8px; text-transform: uppercase; }
+  .question { font-size: 19px; line-height: 1.45; margin-bottom: 18px; }
+  code {
+    font-family: Consolas, monospace; font-size: .92em;
+    background: #f0f0f5; padding: 1px 5px; border-radius: 4px; word-break: break-word;
   }
-  .options { display:grid; gap:12px; }
+  .options { display: grid; gap: 10px; }
   .opt {
-    font:inherit; text-align:left; cursor:pointer; background:#f7f7fd; color:var(--ink);
-    border:2px solid #e2e2f2; border-radius:14px; padding:14px 16px; font-size:16px; line-height:1.4;
-    box-shadow: 0 5px 0 #d9d9ee; transition: transform .15s ease, box-shadow .15s ease, border-color .15s;
-    word-break:break-word;
+    font: inherit; text-align: left; cursor: pointer; background: #fafafa;
+    border: 1px solid #ccc; border-radius: 8px; padding: 13px 15px;
+    font-size: 15px; line-height: 1.4; word-break: break-word;
   }
-  .opt:hover:not(:disabled) { transform: translateY(-3px); box-shadow:0 8px 0 #d9d9ee; border-color:var(--accent); }
-  .opt:disabled { cursor:default; opacity:.92; }
-  .opt.correct { background:#e6f8f2; border-color:var(--good); box-shadow:0 5px 0 var(--good); }
-  .opt.wrong { background:#fdeaf3; border-color:var(--bad); box-shadow:0 5px 0 var(--bad); }
+  .opt:hover:not(:disabled) { border-color: #3b6fe0; background: #f2f6ff; }
+  .opt:disabled { cursor: default; }
+  .opt.correct { background: #e6f5ec; border-color: #2e9e5b; }
+  .opt.wrong { background: #fdecec; border-color: #d64545; }
   .explain {
-    margin-top:18px; border-radius:14px; padding:16px; font-size:15px; line-height:1.55;
-    background:#eef0ff; border-left:6px solid var(--accent);
+    margin-top: 16px; border-radius: 8px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.55; background: #eef2fd; border-left: 4px solid #3b6fe0;
   }
-  .explain.good { background:#e6f8f2; border-color:var(--good); }
-  .explain.bad { background:#fdeaf3; border-color:var(--bad); }
-  .explain b { display:block; margin-bottom:4px; }
+  .explain.good { background: #e6f5ec; border-color: #2e9e5b; }
+  .explain.bad { background: #fdecec; border-color: #d64545; }
+  .explain b { display: block; margin-bottom: 4px; }
   .btn {
-    font:inherit; font-weight:800; cursor:pointer; border:0; border-radius:14px;
-    padding:14px 24px; font-size:16px; color:#fff; margin-top:20px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    box-shadow: 0 7px 0 #4834b8, 0 16px 28px rgba(0,0,0,.35);
-    transition: transform .15s ease, box-shadow .15s ease;
+    font: inherit; font-weight: bold; cursor: pointer; border: 0; border-radius: 8px;
+    padding: 12px 22px; font-size: 15px; color: #fff; background: #3b6fe0; margin-top: 18px;
   }
-  .btn:hover { transform: translateY(-3px); box-shadow:0 10px 0 #4834b8, 0 20px 32px rgba(0,0,0,.35); }
-  .btn:active { transform: translateY(3px); box-shadow:0 3px 0 #4834b8; }
-  .btn.secondary { background:#fff; color:var(--accent); border:2px solid var(--accent); box-shadow:0 7px 0 #cfcdea; }
-  .btnrow { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn:hover { background: #2f5cc4; }
+  .btn.secondary { background: #fff; color: #3b6fe0; border: 1px solid #3b6fe0; }
+  .btn.secondary:hover { background: #f2f6ff; }
+  .btnrow { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  .result { text-align:center; }
-  .ring {
-    width:150px; height:150px; margin:8px auto 16px; border-radius:50%;
-    display:grid; place-items:center; font-size:34px; font-weight:900; color:var(--ink);
-    background:
-      radial-gradient(closest-side, #fff 78%, transparent 79% 100%),
-      conic-gradient(var(--good) calc(var(--p,0)*1%), #e6e6f2 0);
-    box-shadow: 0 18px 34px rgba(0,0,0,.28), inset 0 4px 10px rgba(0,0,0,.08);
-    transform: rotateX(8deg);
-  }
-  .breakdown { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:14px 0; }
-  .breakdown .stat { background:#eef0ff; border:0; color:var(--ink); box-shadow:0 6px 0 #d9d9ee; }
-  .breakdown .stat span { color:var(--muted); }
-  .review { text-align:left; margin-top:22px; display:grid; gap:14px; }
-  .review h3 { text-align:center; }
-  .review .item { background:#f7f7fd; border:2px solid #e2e2f2; border-radius:14px; padding:16px; line-height:1.5; font-size:15px; }
-  .review .item .yours { color:var(--bad); font-weight:700; }
-  .review .item .right { color:var(--good); font-weight:700; }
-  footer { text-align:center; color:#a9a6cf; font-size:13px; margin-top:28px; }
-  @media (max-width:520px){ .card{padding:20px 16px} .track{transform:none} }
+  .result { text-align: center; }
+  .score-big { font-size: 44px; font-weight: bold; margin: 14px 0 6px; }
+  .breakdown { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+  .review { text-align: left; margin-top: 22px; display: grid; gap: 12px; }
+  .review h3 { text-align: center; }
+  .review .item { background: #fafafa; border: 1px solid #ddd; border-radius: 8px; padding: 14px 16px; line-height: 1.55; font-size: 14px; }
+  .review .yours { color: #d64545; font-weight: bold; }
+  .review .right { color: #2e9e5b; font-weight: bold; }
+  footer { text-align: center; color: #888; font-size: 13px; margin-top: 28px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="badge">Forms Practice Quiz</span>
-    <h1>JS aur Python Quiz 🚀</h1>
-    <p>JavaScript forms aur Python/Django backend forms — har run mein 10 sawal, turant feedback ke saath.</p>
+    <h1>JS and Python Forms Quiz</h1>
+    <p>Practice JavaScript forms and Python/Django backend forms. 10 questions every time, with instant feedback.</p>
     <div class="stats">
-      <div class="stat"><b id="statPlayed">0</b><span>Quiz khele</span></div>
-      <div class="stat"><b id="statBest">—</b><span>Best score</span></div>
-      <div class="stat"><b id="statLast">—</b><span>Aakhri score</span></div>
+      <div class="stat"><b id="statPlayed">0</b><span>Quizzes played</span></div>
+      <div class="stat"><b id="statBest">-</b><span>Best score</span></div>
+      <div class="stat"><b id="statLast">-</b><span>Last score</span></div>
     </div>
   </header>
 
-  <!-- HOME -->
-  <section id="home" class="tracks" aria-label="Quiz track chuno">
+  <!-- Home: choose a track -->
+  <section id="home" class="tracks" aria-label="Choose a quiz track">
     <button class="track" data-track="js">
-      <span class="icon">🟨</span>
       <h2>JavaScript Forms</h2>
-      <p>Submit event, validation, FormData, checkbox, select — browser side form handling.</p>
-      <span class="go">Shuru karo →</span>
+      <p>Submit event, validation, FormData, checkbox, select - form handling in the browser.</p>
+      <span class="go">Start</span>
     </button>
     <button class="track" data-track="py">
-      <span class="icon">🐍</span>
       <h2>Python / Django Forms</h2>
-      <p>ModelForm, is_valid(), cleaned_data, CSRF, request.POST — backend form handling.</p>
-      <span class="go">Shuru karo →</span>
+      <p>ModelForm, is_valid(), cleaned_data, CSRF, request.POST - form handling on the backend.</p>
+      <span class="go">Start</span>
     </button>
     <button class="track" data-track="mixed">
-      <span class="icon">⚡</span>
       <h2>Mixed Challenge</h2>
-      <p>JS aur Python dono mile hue sawal. Asli interview jaisa challenge!</p>
-      <span class="go">Shuru karo →</span>
+      <p>JavaScript and Python questions together, like a real interview.</p>
+      <span class="go">Start</span>
     </button>
   </section>
 
-  <!-- QUIZ -->
+  <!-- Quiz -->
   <section id="quiz" class="card hidden" aria-live="polite">
     <div class="hud">
-      <span class="pill" id="hudQ">Sawal 1/10</span>
+      <span class="pill" id="hudQ">Question 1/10</span>
       <span class="pill" id="hudScore">Score: 0</span>
-      <span class="pill streak" id="hudStreak">🔥 Streak: 0</span>
+      <span class="pill" id="hudStreak">Streak: 0</span>
     </div>
     <div class="progress"><div id="bar"></div></div>
     <div class="qtag" id="qTag"></div>
     <div class="question" id="qText"></div>
     <div class="options" id="options"></div>
     <div class="explain hidden" id="explain"></div>
-    <button class="btn hidden" id="nextBtn">Agla sawal →</button>
+    <div class="btnrow">
+      <button class="btn hidden" id="nextBtn">Next question</button>
+      <button class="btn secondary" id="quitBtn">Quit</button>
+    </div>
   </section>
 
-  <!-- RESULT -->
+  <!-- Result -->
   <section id="result" class="card hidden result">
     <h2 id="resultTitle">Result</h2>
-    <div class="ring" id="ring">0/10</div>
+    <div class="score-big" id="scoreBig">0/10</div>
     <p id="resultMsg"></p>
     <div class="breakdown">
-      <div class="stat"><b id="bdJs">—</b><span>JavaScript</span></div>
-      <div class="stat"><b id="bdPy">—</b><span>Python</span></div>
+      <div class="stat"><b id="bdJs">-</b><span>JavaScript</span></div>
+      <div class="stat"><b id="bdPy">-</b><span>Python</span></div>
       <div class="stat"><b id="bdStreak">0</b><span>Best streak</span></div>
     </div>
     <div class="btnrow" style="justify-content:center">
-      <button class="btn" id="againBtn">Phir se khelo</button>
-      <button class="btn secondary hidden" id="retryWrongBtn">Galat wale dobara</button>
+      <button class="btn" id="againBtn">Play again</button>
+      <button class="btn secondary hidden" id="retryWrongBtn">Retry wrong ones</button>
       <button class="btn secondary" id="homeBtn">Home</button>
     </div>
     <div class="review" id="review"></div>
   </section>
 
-  <footer>Banaya Adil ke liye • JavaScript + Python/Django forms practice</footer>
+  <footer>Made by Adil Islam</footer>
 </div>
 
 <script>
 "use strict";
 
-/* ---------- Question bank (~30) ----------
-   cat: "js" | "py", q, options[4], ans = sahi option ka index, why = Hinglish explanation */
+// Question bank: cat = "js" or "py", ans = index of the correct option
 const BANK = [
-  // ---- JavaScript Forms ----
-  {cat:"js", q:"Form submit par page reload rokne ke liye kya use karte hain?",
-   options:["event.preventDefault()","event.stop()","form.reload(false)","return false hamesha kaam karta hai"],
-   ans:0, why:"<code>event.preventDefault()</code> browser ka default submit (page reload) rok deta hai, phir tum apna JS code chala sakte ho."},
-  {cat:"js", q:"Input ki value lene ka sahi tareeka kya hai?",
+  // JavaScript Forms
+  {cat:"js", q:"How do you stop the page from reloading when a form is submitted?",
+   options:["event.preventDefault()","event.stop()","form.reload(false)","return false always works"],
+   ans:0, why:"<code>event.preventDefault()</code> stops the browser's default submit (page reload), then your own JS code can run."},
+  {cat:"js", q:"What is the correct way to get the value of an input?",
    options:["input.text","input.value","input.innerHTML","input.val()"],
-   ans:1, why:"Form fields ki value <code>.value</code> se milti hai. <code>innerHTML</code> element ke andar ka HTML deta hai, typed value nahi."},
-  {cat:"js", q:"Form submit hone par kaunsa event fire hota hai?",
+   ans:1, why:"Form fields give their value with <code>.value</code>. <code>innerHTML</code> gives the HTML inside an element, not the typed value."},
+  {cat:"js", q:"Which event fires when a form is submitted?",
    options:["click","change","submit","send"],
-   ans:2, why:"<code>submit</code> event form par lagta hai. Enter dabane se bhi yahi fire hota hai, sirf button click par nahi."},
-  {cat:"js", q:"<code>required</code> attribute kya karta hai?",
-   options:["Field ko bada karta hai","Khali field par form submit rokta hai","Field hide karta hai","Auto-fill karta hai"],
-   ans:1, why:"<code>required</code> wala field khali ho to browser submit rok kar warning dikhata hai. Ye HTML5 validation hai."},
-  {cat:"js", q:"Email format check karne ke liye input type kya hona chahiye?",
+   ans:2, why:"The <code>submit</code> event is on the form. It also fires when the user presses Enter, not only on button click."},
+  {cat:"js", q:"What does the <code>required</code> attribute do?",
+   options:["Makes the field bigger","Stops submit if the field is empty","Hides the field","Auto-fills the field"],
+   ans:1, why:"If a <code>required</code> field is empty, the browser stops the submit and shows a warning. This is HTML5 validation."},
+  {cat:"js", q:"Which input type checks the email format?",
    options:['type="text"','type="mail"','type="email"','type="check"'],
-   ans:2, why:'<code>type="email"</code> par browser khud email format validate karta hai aur mobile par email keyboard khulta hai.'},
-  {cat:"js", q:"<code>new FormData(form)</code> se ek field ki value kaise milegi?",
+   ans:2, why:'With <code>type="email"</code> the browser checks the email format itself, and mobile shows an email keyboard.'},
+  {cat:"js", q:"With <code>new FormData(form)</code>, how do you get one field's value?",
    options:['formData.value("name")','formData.get("name")','formData["name"].value','formData.read("name")'],
-   ans:1, why:"<code>formData.get('name')</code> use hota hai. Field par <code>name</code> attribute hona zaroori hai, sirf id se nahi milega."},
-  {cat:"js", q:"Checkbox tick hai ya nahi, kaise check karoge?",
+   ans:1, why:"Use <code>formData.get('name')</code>. The field must have a <code>name</code> attribute, only <code>id</code> is not enough."},
+  {cat:"js", q:"How do you check if a checkbox is ticked?",
    options:["checkbox.value === true","checkbox.checked","checkbox.selected","checkbox.on"],
-   ans:1, why:"<code>checkbox.checked</code> true/false deta hai. <code>.value</code> to hamesha wahi string degi jo value attribute mein hai."},
-  {cat:"js", q:"User type karte hi har letter par kaunsa event chalta hai?",
-   options:["change","input","blur","keydown sirf"],
-   ans:1, why:"<code>input</code> event har change par turant chalta hai. <code>change</code> tab chalta hai jab field se bahar niklo (blur par)."},
-  {cat:"js", q:"Form ke saare fields khali (reset) karne ka built-in tareeka?",
+   ans:1, why:"<code>checkbox.checked</code> gives true or false. <code>.value</code> always gives the string from the value attribute."},
+  {cat:"js", q:"Which event runs on every letter while the user is typing?",
+   options:["change","input","blur","keydown only"],
+   ans:1, why:"The <code>input</code> event runs on every change right away. <code>change</code> runs when the user leaves the field (on blur)."},
+  {cat:"js", q:"What is the built-in way to clear all form fields?",
    options:["form.clear()","form.reset()","form.empty()","location.reload()"],
-   ans:1, why:"<code>form.reset()</code> fields ko unki shuru wali value par le jata hai. Reload ki zaroorat nahi."},
-  {cat:"js", q:"Mobile number sirf 10 digit ka ho, HTML mein kaise rokoge?",
+   ans:1, why:"<code>form.reset()</code> takes the fields back to their starting values. No page reload needed."},
+  {cat:"js", q:"How do you allow only a 10-digit mobile number in HTML?",
    options:['pattern="[0-9]{10}"','type="mobile"','length="10"','digits="10"'],
-   ans:0, why:'<code>pattern="[0-9]{10}"</code> regex se format check karta hai. Saath mein <code>required</code> bhi lagao.'},
-  {cat:"js", q:"<code>&lt;select&gt;</code> mein chuni hui value kaise milegi?",
+   ans:0, why:'<code>pattern="[0-9]{10}"</code> checks the format with a regex. Add <code>required</code> with it too.'},
+  {cat:"js", q:"How do you get the selected value of a <code>&lt;select&gt;</code>?",
    options:["select.text","select.value","select.selected","select.option"],
-   ans:1, why:"Select par bhi <code>.value</code> hi chalta hai — jo option chuna, uski value milti hai."},
-  {cat:"js", q:"<code>disabled</code> aur <code>readonly</code> mein farak kya hai?",
-   options:["Dono ek hi hain","Disabled field submit nahi hota, readonly hota hai","Readonly field submit nahi hota","Disabled sirf button par lagta hai"],
-   ans:1, why:"<code>disabled</code> field ki value server ko nahi jati. <code>readonly</code> mein user badal nahi sakta, par value submit hoti hai."},
-  {cat:"js", q:"JS se check karna ho ki form valid hai ya nahi?",
+   ans:1, why:"Select also uses <code>.value</code> - it gives the value of the chosen option."},
+  {cat:"js", q:"What is the difference between <code>disabled</code> and <code>readonly</code>?",
+   options:["Both are the same","Disabled field is not submitted, readonly is submitted","Readonly field is not submitted","Disabled only works on buttons"],
+   ans:1, why:"A <code>disabled</code> field's value is not sent to the server. With <code>readonly</code> the user cannot change it, but the value is submitted."},
+  {cat:"js", q:"How do you check in JS if a form is valid?",
    options:["form.isValid()","form.checkValidity()","form.validate()","form.ok"],
-   ans:1, why:"<code>form.checkValidity()</code> true/false deta hai. <code>reportValidity()</code> warning bubble bhi dikhata hai."},
-  {cat:"js", q:"Label click karne par input focus ho, iske liye kya jodna padta hai?",
-   options:['label ka for = input ki id','label ka name = input ka name','Dono par same class','Kuch nahi, khud ho jata hai'],
-   ans:0, why:"<code>&lt;label for=\"email\"&gt;</code> aur <code>&lt;input id=\"email\"&gt;</code> — for aur id match hone chahiye."},
-  {cat:"js", q:"Radio buttons mein se ek hi select ho, iske liye sab par kya same hona chahiye?",
+   ans:1, why:"<code>form.checkValidity()</code> gives true or false. <code>reportValidity()</code> also shows the warning bubble."},
+  {cat:"js", q:"For clicking a label to focus the input, what must match?",
+   options:["label's for = input's id","label's name = input's name","Same class on both","Nothing, it happens by itself"],
+   ans:0, why:"<code>&lt;label for=\"email\"&gt;</code> and <code>&lt;input id=\"email\"&gt;</code> - the for and id must match."},
+  {cat:"js", q:"For only one radio button to be selected, what must be the same on all of them?",
    options:["id","class","name","value"],
-   ans:2, why:"Same <code>name</code> wale radio ek group bante hain, isliye ek hi select hota hai. Value har ek ki alag hoti hai."},
+   ans:2, why:"Radio buttons with the same <code>name</code> make one group, so only one can be selected. Each value is different."},
 
-  // ---- Python / Django Forms ----
-  {cat:"py", q:"Django mein model se form banane ke liye kaunsi class use hoti hai?",
+  // Python / Django Forms
+  {cat:"py", q:"Which class is used to make a form from a Django model?",
    options:["forms.Form","forms.ModelForm","models.Form","forms.AutoForm"],
-   ans:1, why:"<code>ModelForm</code> model ke fields se form bana deta hai. Meta class mein model aur fields batate hain."},
-  {cat:"py", q:"Submitted data check karne ke liye pehle kya call karte hain?",
+   ans:1, why:"<code>ModelForm</code> makes the form from the model's fields. In the Meta class you give the model and fields."},
+  {cat:"py", q:"What do you call first to check the submitted data?",
    options:["form.check()","form.is_valid()","form.validate()","form.clean()"],
-   ans:1, why:"<code>form.is_valid()</code> saari validation chalata hai. True aaye tabhi aage badho."},
-  {cat:"py", q:"Validation ke baad saaf-suthra data kahan milta hai?",
+   ans:1, why:"<code>form.is_valid()</code> runs all the validation. Move ahead only if it returns True."},
+  {cat:"py", q:"After validation, where do you get the clean data?",
    options:["request.POST","form.data","form.cleaned_data","form.values"],
-   ans:2, why:"<code>form.cleaned_data</code> mein type-converted data milta hai — jaise number string se int ban jata hai."},
-  {cat:"py", q:"Django template mein form ke andar kya likhna zaroori hai, warna 403 error aata hai?",
+   ans:2, why:"<code>form.cleaned_data</code> has type-converted data - for example a number string becomes an int."},
+  {cat:"py", q:"What must you write inside the form in a Django template, or you get a 403 error?",
    options:["{% csrf_token %}","{% load forms %}","{{ form.token }}","{% security %}"],
-   ans:0, why:"<code>{% csrf_token %}</code> CSRF attack se bachata hai. Bina iske POST par 403 Forbidden aata hai."},
-  {cat:"py", q:"View mein submitted form data kahan milta hai?",
-   options:["request.GET hamesha","request.POST","request.form","request.data"],
-   ans:1, why:"POST method se bheja data <code>request.POST</code> mein aata hai. GET wala data URL mein <code>request.GET</code> mein."},
-  {cat:"py", q:"<code>form.save(commit=False)</code> kyun use karte hain?",
-   options:["Form delete karne ke liye","Object bana kar, save se pehle kuch aur set karne ke liye","Validation skip karne ke liye","Speed badhane ke liye"],
-   ans:1, why:"<code>commit=False</code> se object mil jata hai par database mein save nahi hota — pehle user jaisi cheez set karke phir <code>.save()</code> karte hain."},
-  {cat:"py", q:"Field ko textarea banana ho to kya use karoge?",
+   ans:0, why:"<code>{% csrf_token %}</code> protects against CSRF attacks. Without it, POST gives 403 Forbidden."},
+  {cat:"py", q:"In the view, where do you get the submitted form data?",
+   options:["request.GET always","request.POST","request.form","request.data"],
+   ans:1, why:"Data sent with POST comes in <code>request.POST</code>. GET data comes in the URL, in <code>request.GET</code>."},
+  {cat:"py", q:"Why do we use <code>form.save(commit=False)</code>?",
+   options:["To delete the form","To get the object and set something before saving","To skip validation","To make it faster"],
+   ans:1, why:"With <code>commit=False</code> you get the object but it is not saved to the database yet. Set things like the user first, then call <code>.save()</code>."},
+  {cat:"py", q:"How do you make a field a textarea?",
    options:["widgets = {'desc': forms.Textarea}","type = 'textarea'","field.big = True","forms.BigField"],
-   ans:0, why:"Meta mein <code>widgets</code> dictionary se field ka HTML badalte hain, jaise Textarea, Select, DateInput."},
-  {cat:"py", q:"Email validation ke liye Django form field kaunsa hai?",
+   ans:0, why:"In Meta, the <code>widgets</code> dictionary changes a field's HTML, like Textarea, Select, DateInput."},
+  {cat:"py", q:"Which Django form field validates an email?",
    options:["forms.CharField","forms.EmailField","forms.MailField","forms.TextField"],
-   ans:1, why:"<code>EmailField</code> khud email format validate karta hai. CharField sirf text leta hai, format check nahi karta."},
-  {cat:"py", q:"Template mein poora form paragraph style mein dikhane ke liye?",
+   ans:1, why:"<code>EmailField</code> checks the email format itself. CharField only takes text, it does not check the format."},
+  {cat:"py", q:"How do you show the full form in paragraph style in a template?",
    options:["{{ form }}","{{ form.as_p }}","{% form %}","{{ form.render }}"],
-   ans:1, why:"<code>{{ form.as_p }}</code> har field ko &lt;p&gt; tag mein dikhata hai. <code>as_table</code> aur <code>as_ul</code> bhi hote hain."},
-  {cat:"py", q:"Form galat bhara ho to errors kahan milte hain?",
+   ans:1, why:"<code>{{ form.as_p }}</code> shows each field inside a &lt;p&gt; tag. <code>as_table</code> and <code>as_ul</code> also exist."},
+  {cat:"py", q:"If the form is filled wrong, where are the errors?",
    options:["form.errors","request.errors","form.problems","form.messages"],
-   ans:0, why:"<code>form.errors</code> mein har field ki galti milti hai. Template mein ye khud dikh bhi jati hai."},
-  {cat:"py", q:"Form mein pehle se bhari hui value (prefill) kaise dete hain?",
+   ans:0, why:"<code>form.errors</code> has the error for each field. In the template they also show by themselves."},
+  {cat:"py", q:"How do you give a pre-filled value in a form?",
    options:["Form(value=...)","Form(initial={'name': 'Adil'})","Form(default=...)","Form(prefill=...)"],
-   ans:1, why:"<code>initial</code> dictionary se shuru ki value dete hain. Edit form mein <code>instance=object</code> use hota hai."},
-  {cat:"py", q:"Search form ke liye GET aur data save karne ke liye POST — kyun?",
-   options:["GET tez hota hai","GET URL mein dikhta hai, bookmark ho sakta hai; POST data chhupata hai","POST sirf Django mein hai","Koi farak nahi"],
-   ans:1, why:"Search GET se URL share/bookmark ho sakta hai. Save wala kaam POST se, kyunki data badalta hai aur URL mein nahi dikhna chahiye."},
-  {cat:"py", q:"Form save hone ke baad redirect kyun karte hain (PRG pattern)?",
-   options:["Page sundar lagta hai","Refresh par dobara submit (duplicate entry) rokne ke liye","Django majboor karta hai","Speed ke liye"],
-   ans:1, why:"Redirect ke baad refresh karne se form dobara submit nahi hota. Ise Post/Redirect/Get pattern kehte hain."},
-  {cat:"py", q:"Ek field ki khaas validation likhne ke liye method ka naam kya hoga, field 'age' ke liye?",
+   ans:1, why:"The <code>initial</code> dictionary gives the starting value. For an edit form, use <code>instance=object</code>."},
+  {cat:"py", q:"Why GET for a search form and POST for saving data?",
+   options:["GET is faster","GET shows in the URL and can be bookmarked; POST hides the data","POST is only in Django","There is no difference"],
+   ans:1, why:"A search with GET can be shared and bookmarked. Saving work should be POST, because data changes and should not show in the URL."},
+  {cat:"py", q:"Why do we redirect after saving a form (PRG pattern)?",
+   options:["The page looks better","To stop double submit (duplicate entry) on refresh","Django forces it","For speed"],
+   ans:1, why:"After a redirect, refreshing does not submit the form again. This is called the Post/Redirect/Get pattern."},
+  {cat:"py", q:"For custom validation of a field named 'age', what is the method name?",
    options:["validate_age()","clean_age()","check_age()","age_clean()"],
-   ans:1, why:"<code>clean_&lt;fieldname&gt;()</code> likhte hain. Galti ho to <code>ValidationError</code> uthao, sahi ho to value return karo."},
-  {cat:"py", q:"Edit form mein purana object form se jodne ke liye?",
+   ans:1, why:"Write <code>clean_&lt;fieldname&gt;()</code>. If wrong, raise <code>ValidationError</code>. If right, return the value."},
+  {cat:"py", q:"In an edit form, how do you connect the old object to the form?",
    options:["Form(object=obj)","Form(instance=obj)","Form(edit=obj)","Form(data=obj)"],
-   ans:1, why:"<code>instance=obj</code> dene se form purani values se bhara aata hai aur save par wahi object update hota hai, naya nahi banta."}
+   ans:1, why:"With <code>instance=obj</code> the form comes filled with old values, and on save the same object updates - no new one is made."}
 ];
 
 const $ = id => document.getElementById(id);
 const PER_RUN = 10;
 let run = [], idx = 0, score = 0, streak = 0, bestStreak = 0, answers = [], currentTrack = "mixed";
 
-function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; }
-
-function loadStats(){
-  try { return JSON.parse(localStorage.getItem("quizStats")) || {played:0,best:null,last:null}; }
-  catch(e){ return {played:0,best:null,last:null}; }
+function shuffle(a) {
+  const x = [...a];
+  for (let i = x.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [x[i], x[j]] = [x[j], x[i]];
+  }
+  return x;
 }
-function showStats(){
+
+// Save played / best / last score in the browser
+function loadStats() {
+  try { return JSON.parse(localStorage.getItem("quizStats")) || {played:0, best:null, last:null}; }
+  catch (e) { return {played:0, best:null, last:null}; }
+}
+function showStats() {
   const s = loadStats();
   $("statPlayed").textContent = s.played;
-  $("statBest").textContent = s.best === null ? "—" : s.best + "%";
-  $("statLast").textContent = s.last === null ? "—" : s.last;
+  $("statBest").textContent = s.best === null ? "-" : s.best + "%";
+  $("statLast").textContent = s.last === null ? "-" : s.last;
 }
-function saveStats(pct, label){
+function saveStats(pct, label) {
   const s = loadStats();
-  s.played += 1; s.last = label;
+  s.played += 1;
+  s.last = label;
   s.best = s.best === null ? pct : Math.max(s.best, pct);
-  try { localStorage.setItem("quizStats", JSON.stringify(s)); } catch(e){}
+  try { localStorage.setItem("quizStats", JSON.stringify(s)); } catch (e) {}
   showStats();
 }
 
-function startQuiz(track, customRun){
+function startQuiz(track, customRun) {
   currentTrack = track;
   if (customRun && customRun.length) {
     run = shuffle(customRun);
@@ -340,13 +303,13 @@ function startQuiz(track, customRun){
   renderQuestion();
 }
 
-function renderQuestion(){
+function renderQuestion() {
   const q = run[idx];
-  $("hudQ").textContent = "Sawal " + (idx+1) + "/" + run.length;
+  $("hudQ").textContent = "Question " + (idx + 1) + "/" + run.length;
   $("hudScore").textContent = "Score: " + score;
-  $("hudStreak").textContent = "🔥 Streak: " + streak;
+  $("hudStreak").textContent = "Streak: " + streak;
   $("bar").style.width = (idx / run.length * 100) + "%";
-  $("qTag").textContent = q.cat === "js" ? "🟨 JavaScript Forms" : "🐍 Python / Django Forms";
+  $("qTag").textContent = q.cat === "js" ? "JavaScript Forms" : "Python / Django Forms";
   $("qText").innerHTML = q.q;
   $("explain").className = "explain hidden";
   $("explain").innerHTML = "";
@@ -354,8 +317,8 @@ function renderQuestion(){
 
   const box = $("options");
   box.innerHTML = "";
-  // Options ko shuffle karo taaki sahi jawab har baar alag jagah aaye
-  const order = shuffle(q.options.map((text,i)=>({text, correct:i===q.ans})));
+  // Shuffle options so the correct answer comes at a different place every time
+  const order = shuffle(q.options.map((text, i) => ({text, correct: i === q.ans})));
   order.forEach(opt => {
     const b = document.createElement("button");
     b.className = "opt";
@@ -365,73 +328,80 @@ function renderQuestion(){
   });
 }
 
-function answer(btn, correct, q){
+function answer(btn, correct, q) {
   const buttons = [...$("options").children];
   buttons.forEach(b => b.disabled = true);
-  // Sahi wala hamesha green dikhao
+  // Always show the correct one in green
   const correctText = q.options[q.ans];
   buttons.forEach(b => { if (b.innerHTML === correctText) b.classList.add("correct"); });
 
   if (correct) {
-    score++; streak++; bestStreak = Math.max(bestStreak, streak);
+    score++;
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
   } else {
     btn.classList.add("wrong");
     streak = 0;
   }
   answers.push({q, correct, chosen: btn.innerHTML});
   $("hudScore").textContent = "Score: " + score;
-  $("hudStreak").textContent = "🔥 Streak: " + streak;
-  $("bar").style.width = ((idx+1) / run.length * 100) + "%";
+  $("hudStreak").textContent = "Streak: " + streak;
+  $("bar").style.width = ((idx + 1) / run.length * 100) + "%";
 
   const ex = $("explain");
   ex.className = "explain " + (correct ? "good" : "bad");
-  ex.innerHTML = "<b>" + (correct ? "✅ Sahi jawab!" : "❌ Galat — sahi jawab upar green wala hai") + "</b>" + q.why;
+  ex.innerHTML = "<b>" + (correct ? "Correct!" : "Wrong - the correct answer is in green above") + "</b>" + q.why;
   const next = $("nextBtn");
-  next.textContent = idx === run.length - 1 ? "Result dekho 🏆" : "Agla sawal →";
+  next.textContent = idx === run.length - 1 ? "See result" : "Next question";
   next.classList.remove("hidden");
   next.focus();
 }
 
-function showResult(){
+function showResult() {
   $("quiz").classList.add("hidden");
   $("result").classList.remove("hidden");
   const total = run.length;
   const pct = Math.round(score / total * 100);
-  $("ring").style.setProperty("--p", pct);
-  $("ring").textContent = score + "/" + total;
-  $("resultTitle").textContent = pct >= 80 ? "🏆 Bahut badhiya!" : pct >= 50 ? "👍 Achha kiya!" : "💪 Practice jaari rakho!";
-  $("resultMsg").textContent = "Tumne " + total + " mein se " + score + " sahi kiye (" + pct + "%).";
+  $("scoreBig").textContent = score + "/" + total;
+  $("resultTitle").textContent = pct >= 80 ? "Great job!" : pct >= 50 ? "Good work!" : "Keep practicing!";
+  $("resultMsg").textContent = "You got " + score + " out of " + total + " correct (" + pct + "%).";
   $("bdStreak").textContent = bestStreak;
 
-  ["js","py"].forEach(cat => {
+  ["js", "py"].forEach(cat => {
     const mine = answers.filter(a => a.q.cat === cat);
     const el = cat === "js" ? $("bdJs") : $("bdPy");
-    el.textContent = mine.length ? mine.filter(a=>a.correct).length + "/" + mine.length : "—";
+    el.textContent = mine.length ? mine.filter(a => a.correct).length + "/" + mine.length : "-";
   });
 
   const wrong = answers.filter(a => !a.correct);
   const retry = $("retryWrongBtn");
   if (wrong.length) {
     retry.classList.remove("hidden");
-    retry.textContent = "Galat wale dobara (" + wrong.length + ")";
+    retry.textContent = "Retry wrong ones (" + wrong.length + ")";
     retry.onclick = () => startQuiz(currentTrack, wrong.map(a => a.q));
   } else {
     retry.classList.add("hidden");
   }
 
   const review = $("review");
-  review.innerHTML = wrong.length ? "<h3>Galat sawalon ki review</h3>" : "<h3>🎉 Ek bhi galat nahi!</h3>";
+  review.innerHTML = wrong.length ? "<h3>Review your wrong answers</h3>" : "<h3>All correct. Well done!</h3>";
   wrong.forEach(a => {
     const d = document.createElement("div");
     d.className = "item";
     d.innerHTML = "<div>" + a.q.q + "</div>" +
-      "<div class='yours'>Tumhara jawab: " + a.chosen + "</div>" +
-      "<div class='right'>Sahi jawab: " + a.q.options[a.q.ans] + "</div>" +
+      "<div class='yours'>Your answer: " + a.chosen + "</div>" +
+      "<div class='right'>Correct answer: " + a.q.options[a.q.ans] + "</div>" +
       "<div>" + a.q.why + "</div>";
     review.appendChild(d);
   });
 
   saveStats(pct, score + "/" + total);
+}
+
+function goHome() {
+  $("quiz").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("home").classList.remove("hidden");
 }
 
 document.querySelectorAll(".track").forEach(b =>
@@ -440,11 +410,9 @@ $("nextBtn").addEventListener("click", () => {
   idx++;
   if (idx < run.length) renderQuestion(); else showResult();
 });
+$("quitBtn").addEventListener("click", goHome);
 $("againBtn").addEventListener("click", () => startQuiz(currentTrack));
-$("homeBtn").addEventListener("click", () => {
-  $("result").classList.add("hidden");
-  $("home").classList.remove("hidden");
-});
+$("homeBtn").addEventListener("click", goHome);
 showStats();
 </script>
 </body>
